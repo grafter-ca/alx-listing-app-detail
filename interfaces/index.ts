@@ -17,6 +17,26 @@ export interface PROPERTYLISTINGSAMPLEProps {
   rating:number;
   name:string;
   price:number;
+  address: {
+    state: string;
+    city: string;
+    country: string;
+  };
+  category: string[];
+  offers: {
+    bed: string;
+    shower: string;
+    occupants: string;
+  };
+  description: string;
+  discount?: string;
+  id?: string;
+  reviews: {
+    name: string;
+    avatar: string;
+    rating: number;
+    comment: string;
+  }[];
 }
 
 export interface PropertyProps {
@@ -36,4 +56,5 @@ export interface PropertyProps {
   };
   image: string;
   discount?: string;
+  description: string;
 }

@@ -24,7 +24,7 @@ const accommodationTypes = [
 
 const Header: React.FC = () => {
     return (
-        <header className="w-full bg-white shadow-xs">
+        <header className="w-full bg-white shadow-sm border-b">
             {/* Top info bar */}
             <div className="bg-teal-600 text-white flex items-center justify-center py-2 text-sm">
                 <span className="mr-2">👜</span>
@@ -35,20 +35,19 @@ const Header: React.FC = () => {
             </div>
 
             {/* Main nav */}
-            <div className="flex items-center justify-between px-8 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4">
                 {/* Logo */}
-                <div className="flex items-center">
+                <div className="flex items-center min-w-[64px]">
                     <Image
                         src="/assets/Logp Showcase.png"
                         alt="Logo"
                         width={58.73}
                         height={30.6}
-                        className="mr-2"
                     />
                 </div>
 
                 {/* Search bar */}
-                <form className="flex items-center justify-between bg-white rounded-full shadow-lg px-3 py-2 w-full max-w-4xl mx-auto border border-gray-200">
+                <form className="flex-1 flex items-center justify-between bg-white rounded-full shadow-md px-3 py-2 min-w-[280px] max-w-4xl border border-gray-200">
                     <div className="flex flex-col px-3">
                         <label htmlFor="location" className="text-gray-800 font-semibold text-sm mb-1">Location</label>
                         <input
@@ -109,7 +108,7 @@ const Header: React.FC = () => {
                 </form>
 
                 {/* Auth buttons */}
-                <div className="flex gap-3">
+                <div className="flex gap-3 min-w-[160px] justify-end">
                     <button type='button' className="px-6 py-2 rounded-full bg-teal-600 text-white font-semibold hover:bg-teal-700">
                         Sign in
                     </button>
@@ -120,7 +119,7 @@ const Header: React.FC = () => {
             </div>
 
             {/* Accommodation types */}
-            <nav className="flex items-center space-x-3 px-4 py-6 overflow-x-auto border-t-2 border-gray-300 mx-auto">
+            <nav className="flex items-center space-x-3 px-3 py-4 overflow-x-auto border-t border-gray-200">
                 {accommodationTypes.map((type) => (
                     <div
                         key={type.name}
@@ -137,7 +136,7 @@ const Header: React.FC = () => {
                             height={32}
                             className="mb-1"
                         />
-                        <span className="text-xs">{type.name}</span>
+                        <span className="text-xs text-center text-gray-600 whitespace-nowrap">{type.name}</span>
                     </div>
                 ))}
             </nav>
